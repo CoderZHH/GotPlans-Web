@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #F6F4EF;
+  --surface: #FFFFFF;
+  --elevated: #F0ECE4;
+  --ink: #1C1B19;
+  --ink-muted: rgba(28, 27, 25, 0.55);
+  --line: rgba(28, 27, 25, 0.09);
+  --vermilion: #BF3B36;
+  --terracotta: #C76F2E;
+  --indigo: #3D6B9E;
+  --pine: #3E7A56;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background-color: var(--canvas);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(28, 27, 25, 0.14);
+  color: #1C1B19;
+}
+
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Tactile Architect's Overhead Drafting Mat Surface */
+.desk-mat {
+  background-color: #F6F4EF;
+  background-image:
+    linear-gradient(to right, rgba(28, 27, 25, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 27, 25, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(28, 27, 25, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 27, 25, 0.085) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+}
+
+.obsidian-mat {
+  background-color: #09090B;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    radial-gradient(ellipse 65% 50% at 50% 45%, rgba(62, 122, 86, 0.12), transparent 70%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-serif-note {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+}
+
+.paper-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(28, 27, 25, 0.09);
+  box-shadow:
+    0 1px 2px rgba(28, 27, 25, 0.04),
+    0 16px 36px -18px rgba(28, 27, 25, 0.12);
+}
+
+.paper-sheet {
+  background: #FFFFFF;
+  border: 1px solid rgba(28, 27, 25, 0.1);
+  box-shadow:
+    0 2px 4px rgba(28, 27, 25, 0.04),
+    0 24px 54px -22px rgba(28, 27, 25, 0.16);
+}
+
+.sticky-note {
+  background: #F0ECE4;
+  border: 1px solid rgba(28, 27, 25, 0.1);
+  box-shadow:
+    0 8px 22px -10px rgba(28, 27, 25, 0.16),
+    0 1px 2px rgba(28, 27, 25, 0.05);
+}
+
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(28, 27, 25, 0.09);
+  box-shadow:
+    0 8px 30px -8px rgba(28, 27, 25, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.obsidian-card-surface {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(148deg, #19191D 0%, #09090B 48%, #151519 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 44px 90px -20px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+@keyframes slowSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-aura {
+  animation: slowSpin 16s linear infinite;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.ink-conveyor-rail {
+  stroke-dasharray: 6 8;
+  animation: dashFlow 0.9s linear infinite;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -15,6 +15,7 @@ interface CanvasInstance {
   ctx: CanvasRenderingContext2D;
   visible: boolean;
   dirty: boolean;
+  rectStale: boolean;
   lastDrawAt: number;
   blinkOffset: number;
   timeOffset: number;
@@ -37,6 +38,7 @@ interface CanvasInstance {
 }
 
 const instances = new Set<CanvasInstance>();
+const instanceByEl = new Map<Element, CanvasInstance>();
 let rafId = 0;
 let listenersAttached = false;
 let observer: IntersectionObserver | null = null;
@@ -51,6 +53,12 @@ const pointerState = {
 };
 
 const ripples: RippleEvent[] = [];
+
+function markAllRectsStale() {
+  for (const inst of instances) {
+    if (inst.visible) inst.rectStale = true;
+  }
+}
 
 function ensureGlobalListeners() {
   if (typeof window === "undefined" || listenersAttached) return;
@@ -70,6 +78,7 @@ function ensureGlobalListeners() {
         wakeUntil = t + 1200;
         wasSleeping = false;
       }
+      startTickerIfNeeded();
     },
     { passive: true }
   );
@@ -84,56 +93,71 @@ function ensureGlobalListeners() {
       pointerState.lastMoveAt = t;
       ripples.push({ x: e.clientX, y: e.clientY, t });
       if (ripples.length > 5) ripples.shift();
+      startTickerIfNeeded();
     },
     { passive: true }
   );
 
+  window.addEventListener("scroll", markAllRectsStale, { passive: true });
+  window.addEventListener("resize", markAllRectsStale, { passive: true });
+
   observer = new IntersectionObserver(
     (entries) => {
+      let anyBecameVisible = false;
       for (const entry of entries) {
-        for (const inst of instances) {
-          if (inst.canvas === entry.target) {
-            inst.visible = entry.isIntersecting;
-            if (inst.visible) {
-              inst.rect = inst.canvas.getBoundingClientRect();
-              inst.dirty = true;
-            }
-          }
+        const inst = instanceByEl.get(entry.target);
+        if (!inst) continue;
+        inst.visible = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          inst.rect = entry.boundingClientRect;
+          inst.rectStale = false;
+          inst.dirty = true;
+          anyBecameVisible = true;
         }
       }
+      if (anyBecameVisible) startTickerIfNeeded();
     },
-    { rootMargin: "200px" }
+    { rootMargin: "180px" }
   );
 }
 
 function tick(now: number) {
+  rafId = 0;
   const isSleeping = now - pointerState.lastMoveAt > 7000;
   if (isSleeping) wasSleeping = true;
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let hasActiveAnimated = false;
 
   for (const inst of instances) {
     if (!inst.visible) continue;
     const p = inst.getProps();
 
+    if (p.fps > 0) hasActiveAnimated = true;
+
     // fps === 0 -> draw only when dirty or CSS size changed
     const minInterval = p.fps > 0 ? 1000 / p.fps : Infinity;
     if (!inst.dirty && now - inst.lastDrawAt < minInterval) continue;
 
-    const rect = inst.canvas.getBoundingClientRect();
-    inst.rect = rect;
+    if (!inst.rect || inst.rectStale) {
+      inst.rect = inst.canvas.getBoundingClientRect();
+      inst.rectStale = false;
+    }
+    const rect = inst.rect;
     if (rect.width <= 1 || rect.height <= 1) continue;
 
+    const targetW = Math.round(rect.width * dpr);
+    const targetH = Math.round(rect.height * dpr);
     if (
       Math.abs(rect.width - inst.cssW) > 0.5 ||
       Math.abs(rect.height - inst.cssH) > 0.5 ||
-      inst.canvas.width !== Math.round(rect.width * dpr) ||
-      inst.canvas.height !== Math.round(rect.height * dpr)
+      inst.canvas.width !== targetW ||
+      inst.canvas.height !== targetH
     ) {
       inst.cssW = rect.width;
       inst.cssH = rect.height;
-      inst.canvas.width = Math.round(rect.width * dpr);
-      inst.canvas.height = Math.round(rect.height * dpr);
+      inst.canvas.width = targetW;
+      inst.canvas.height = targetH;
     }
 
     inst.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -169,7 +193,6 @@ function tick(now: number) {
       if (inside) {
         effectivePose = { kind: "waving" };
       } else {
-        // Check ripple shockwave hit
         let rippleHit = false;
         for (let i = ripples.length - 1; i >= 0; i--) {
           const rp = ripples[i];
@@ -212,10 +235,8 @@ function tick(now: number) {
     inst.dirty = false;
   }
 
-  if (instances.size > 0) {
+  if (instances.size > 0 && hasActiveAnimated) {
     rafId = requestAnimationFrame(tick);
-  } else {
-    rafId = 0;
   }
 }
 
@@ -290,6 +311,7 @@ export function InkCharacterCanvas({
 
   if (instRef.current) {
     instRef.current.dirty = true;
+    if (instRef.current.visible) startTickerIfNeeded();
   }
 
   useEffect(() => {
@@ -302,8 +324,10 @@ export function InkCharacterCanvas({
     const inst: CanvasInstance = {
       canvas,
       ctx,
-      visible: true,
+      // Stay dormant until IntersectionObserver confirms this canvas is near viewport!
+      visible: false,
       dirty: true,
+      rectStale: true,
       lastDrawAt: 0,
       blinkOffset: Math.random() * 4.0,
       timeOffset: Math.random() * 5000,
@@ -315,11 +339,12 @@ export function InkCharacterCanvas({
 
     instRef.current = inst;
     instances.add(inst);
+    instanceByEl.set(canvas, inst);
     observer?.observe(canvas);
-    startTickerIfNeeded();
 
     return () => {
       observer?.unobserve(canvas);
+      instanceByEl.delete(canvas);
       instances.delete(inst);
       instRef.current = null;
       if (instances.size === 0 && rafId) {

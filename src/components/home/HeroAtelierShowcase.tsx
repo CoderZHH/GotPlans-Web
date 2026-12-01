@@ -329,18 +329,18 @@ export function HeroAtelierShowcase() {
             className="relative z-20 -mr-20 2xl:-mr-24 mb-0 flex items-end"
           >
             <div className="block 2xl:hidden">
-              <IPad scale={0.74}>
+              <IPad scale={0.74} priority>
                 <AuthenticIPadTimetable lang={lang} profile={profile} />
               </IPad>
             </div>
             <div className="hidden 2xl:block">
-              <IPad scale={0.86}>
+              <IPad scale={0.86} priority>
                 <AuthenticIPadTimetable lang={lang} profile={profile} />
               </IPad>
             </div>
 
             <div className="-ml-16 -mb-3 relative z-30 block 2xl:hidden">
-              <AppleWatch scale={0.6}>
+              <AppleWatch scale={0.6} priority>
                 <AuthenticWatchFocus
                   lang={lang}
                   profile={profile}
@@ -350,7 +350,7 @@ export function HeroAtelierShowcase() {
               </AppleWatch>
             </div>
             <div className="-ml-18 -mb-3 relative z-30 hidden 2xl:block">
-              <AppleWatch scale={0.7}>
+              <AppleWatch scale={0.7} priority>
                 <AuthenticWatchFocus
                   lang={lang}
                   profile={profile}
@@ -377,12 +377,12 @@ export function HeroAtelierShowcase() {
             </div>
 
             <div className="block 2xl:hidden">
-              <MacBook scale={0.9}>
+              <MacBook scale={0.9} priority>
                 <AuthenticMacWorkspace lang={lang} profile={profile} clock={clock} />
               </MacBook>
             </div>
             <div className="hidden 2xl:block">
-              <MacBook scale={1.06}>
+              <MacBook scale={1.06} priority>
                 <AuthenticMacWorkspace lang={lang} profile={profile} clock={clock} />
               </MacBook>
             </div>
@@ -394,12 +394,12 @@ export function HeroAtelierShowcase() {
             className="relative z-30 -ml-14 2xl:-ml-18 -mb-1"
           >
             <div className="block 2xl:hidden">
-              <IPhone scale={0.78}>
+              <IPhone scale={0.78} priority>
                 <AuthenticIPhoneToday lang={lang} profile={profile} clock={clock} />
               </IPhone>
             </div>
             <div className="hidden 2xl:block">
-              <IPhone scale={0.9}>
+              <IPhone scale={0.9} priority>
                 <AuthenticIPhoneToday lang={lang} profile={profile} clock={clock} />
               </IPhone>
             </div>
@@ -418,16 +418,16 @@ export function HeroAtelierShowcase() {
                 className="w-[60px] h-[60px]"
               />
             </div>
-            <MacBook scale={0.44}>
+            <MacBook scale={0.44} priority>
               <AuthenticMacWorkspace lang={lang} profile={profile} clock={clock} />
             </MacBook>
           </div>
 
           <div className="flex items-end justify-center gap-3">
-            <IPhone scale={0.64}>
+            <IPhone scale={0.64} priority>
               <AuthenticIPhoneToday lang={lang} profile={profile} clock={clock} />
             </IPhone>
-            <AppleWatch scale={0.52}>
+            <AppleWatch scale={0.52} priority>
               <AuthenticWatchFocus
                 lang={lang}
                 profile={profile}

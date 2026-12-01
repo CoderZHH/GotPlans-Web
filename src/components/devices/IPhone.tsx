@@ -1,13 +1,14 @@
 "use client";
 
 import React from "react";
-import iphoneFrame from "@/assets/devices/iphone-16-pro.png";
+import iphoneFrame from "@/assets/devices/iphone-16-pro.webp";
 
 interface IPhoneProps {
   children: React.ReactNode;
   island?: React.ReactNode;
   scale?: number;
   className?: string;
+  priority?: boolean;
 }
 
 /**
@@ -19,6 +20,7 @@ export function IPhone({
   island,
   scale = 1,
   className = "",
+  priority = false,
 }: IPhoneProps) {
   const baseW = 274;
   const baseH = 550;
@@ -67,6 +69,9 @@ export function IPhone({
           alt=""
           aria-hidden="true"
           draggable={false}
+          decoding="async"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           className="absolute inset-0 z-20 w-full h-full object-contain pointer-events-none select-none"
         />
 

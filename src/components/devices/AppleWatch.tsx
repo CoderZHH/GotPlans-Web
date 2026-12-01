@@ -1,12 +1,13 @@
 "use client";
 
 import React from "react";
-import watchFrame from "@/assets/devices/apple-watch-45.png";
+import watchFrame from "@/assets/devices/apple-watch-45.webp";
 
 interface AppleWatchProps {
   children: React.ReactNode;
   scale?: number;
   className?: string;
+  priority?: boolean;
 }
 
 /**
@@ -17,6 +18,7 @@ export function AppleWatch({
   children,
   scale = 1,
   className = "",
+  priority = false,
 }: AppleWatchProps) {
   const baseW = 216;
   const baseH = 344;
@@ -63,6 +65,9 @@ export function AppleWatch({
           alt=""
           aria-hidden="true"
           draggable={false}
+          decoding="async"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           className="absolute inset-0 z-20 w-full h-full object-contain pointer-events-none select-none"
         />
       </div>

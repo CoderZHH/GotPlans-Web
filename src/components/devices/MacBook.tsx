@@ -1,19 +1,25 @@
 "use client";
 
 import React from "react";
-import macFrame from "@/assets/devices/macbook-pro-14.png";
+import macFrame from "@/assets/devices/macbook-pro-14.webp";
 
 interface MacBookProps {
   children: React.ReactNode;
   scale?: number;
   className?: string;
+  priority?: boolean;
 }
 
 /**
  * Photorealistic Apple MacBook Pro 14" (Space Black) hardware frame.
  * Zero parent filter:drop-shadow so inner HTML/SVG/Canvas UI renders at crisp native Retina DPI.
  */
-export function MacBook({ children, scale = 1, className = "" }: MacBookProps) {
+export function MacBook({
+  children,
+  scale = 1,
+  className = "",
+  priority = false,
+}: MacBookProps) {
   const baseW = 800;
   const baseH = 484;
   const screenLeft = 81.5;
@@ -61,6 +67,9 @@ export function MacBook({ children, scale = 1, className = "" }: MacBookProps) {
           alt=""
           aria-hidden="true"
           draggable={false}
+          decoding="async"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           className="absolute inset-0 z-20 w-full h-full object-contain pointer-events-none select-none"
         />
       </div>

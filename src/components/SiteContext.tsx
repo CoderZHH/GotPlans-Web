@@ -1,12 +1,20 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   DEFAULT_CHARACTER_PROFILE,
   InkCharacterProfile,
 } from "@/lib/ink-character/types";
-import { SmoothScroll } from "@/components/fx/SmoothScroll";
-import { CustomCursor } from "@/components/fx/CustomCursor";
+
+const SmoothScroll = dynamic(
+  () => import("@/components/fx/SmoothScroll").then((m) => m.SmoothScroll),
+  { ssr: false }
+);
+const CustomCursor = dynamic(
+  () => import("@/components/fx/CustomCursor").then((m) => m.CustomCursor),
+  { ssr: false }
+);
 
 export type Lang = "zh" | "en";
 
@@ -23,6 +31,7 @@ const SiteContext = createContext<SiteContextValue | null>(null);
 export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("zh");
   const [profile, setProfile] = useState<InkCharacterProfile>(DEFAULT_CHARACTER_PROFILE);
+  const [fxReady, setFxReady] = useState(false);
 
   useEffect(() => {
     try {
@@ -36,6 +45,18 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // ignore storage errors
     }
+
+    // Defer Lenis smooth scroll & custom cursor until after first paint
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => setFxReady(true), { timeout: 600 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => setFxReady(true), 120);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -59,8 +80,12 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <SiteContext.Provider value={{ lang, setLang, toggleLang, profile, setProfile }}>
-      <SmoothScroll />
-      <CustomCursor />
+      {fxReady && (
+        <>
+          <SmoothScroll />
+          <CustomCursor />
+        </>
+      )}
       {children}
     </SiteContext.Provider>
   );

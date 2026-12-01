@@ -29,20 +29,20 @@ export function SiteFooter({ showDownloadHero = true }: { showDownloadHero?: boo
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
-              href="https://github.com/CoderZHH/GotPlans/releases"
+              href={SITE_CONFIG.testflightMacUrl}
               target="_blank"
               rel="noreferrer"
               className="px-6 py-3 rounded-full bg-[#1C1B19] text-[#F6F4EF] text-[14px] font-medium hover:opacity-90 transition-opacity inline-flex items-center gap-2"
             >
-              <span>{lang === "zh" ? "macOS · 即将上架 App Store" : "macOS · App Store Soon"}</span>
+              <span>{lang === "zh" ? "macOS · TestFlight 内测" : "macOS · TestFlight Beta"}</span>
             </a>
             <a
-              href="https://github.com/CoderZHH/GotPlans"
+              href={SITE_CONFIG.testflightIosUrl}
               target="_blank"
               rel="noreferrer"
               className="px-6 py-3 rounded-full bg-white border border-[#1C1B19]/12 text-[#1C1B19] text-[14px] font-medium hover:border-[#1C1B19]/30 transition-colors"
             >
-              <span>{lang === "zh" ? "iPhone · 即将上架 App Store" : "iPhone · App Store Soon"}</span>
+              <span>{lang === "zh" ? "iPhone · TestFlight 内测" : "iPhone · TestFlight Beta"}</span>
             </a>
           </div>
         </div>

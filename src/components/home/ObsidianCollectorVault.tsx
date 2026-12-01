@@ -302,9 +302,16 @@ export function ObsidianCollectorVault() {
             <div>
               <h2
                 style={{ fontSize: "clamp(34px, 5vw, 66px)", letterSpacing: "-0.045em" }}
-                className="font-semibold leading-[1.06] text-white"
+                className="font-semibold leading-[1.08] text-white"
               >
-                {lang === "zh" ? "¥6 一次买断，告别订阅。" : "¥6 once. No subscriptions."}
+                {lang === "zh" ? (
+                  <>
+                    <span className="whitespace-nowrap">¥6 一次买断，</span>
+                    <span className="whitespace-nowrap">告别订阅。</span>
+                  </>
+                ) : (
+                  "¥6 once. No subscriptions."
+                )}
               </h2>
               <p className="mt-3 text-[15.5px] sm:text-[18px] text-white/62 tracking-tight">
                 {lang === "zh"
@@ -317,32 +324,34 @@ export function ObsidianCollectorVault() {
             <div className="pt-1 flex flex-col sm:flex-row flex-wrap items-center lg:items-start justify-center lg:justify-start gap-3">
               <Magnetic>
                 <a
-                  href="https://github.com/CoderZHH/GotPlans/releases"
+                  href={SITE_CONFIG.testflightMacUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="px-6 py-3.5 rounded-full bg-white text-[#09090B] text-[14.5px] font-semibold hover:opacity-92 transition-opacity inline-flex items-center justify-center gap-2"
                 >
                   <Laptop size={16} />
                   <span>
-                    {lang === "zh"
-                      ? "macOS · 即将上架 App Store"
-                      : "macOS · App Store Soon"}
+                    {lang === "zh" ? "macOS · TestFlight" : "macOS · TestFlight"}
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded-full bg-[#09090B]/10 text-[#09090B]/75 text-[10.5px] font-semibold leading-none">
+                    {lang === "zh" ? "内测" : "Beta"}
                   </span>
                 </a>
               </Magnetic>
 
               <Magnetic>
                 <a
-                  href="https://github.com/CoderZHH/GotPlans"
+                  href={SITE_CONFIG.testflightIosUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="px-6 py-3.5 rounded-full bg-white/10 border border-white/18 text-white text-[14.5px] font-medium hover:bg-white/16 transition-colors inline-flex items-center justify-center gap-2"
                 >
                   <Smartphone size={16} />
                   <span>
-                    {lang === "zh"
-                      ? "iPhone · 即将上架 App Store"
-                      : "iPhone · App Store Soon"}
+                    {lang === "zh" ? "iPhone · TestFlight" : "iPhone · TestFlight"}
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded-full bg-white/15 text-white/85 text-[10.5px] font-medium leading-none">
+                    {lang === "zh" ? "内测" : "Beta"}
                   </span>
                 </a>
               </Magnetic>

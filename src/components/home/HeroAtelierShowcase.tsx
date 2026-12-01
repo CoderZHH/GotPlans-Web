@@ -23,6 +23,7 @@ import {
   AuthenticWatchFocus,
 } from "@/components/app-ui/AuthenticScreens";
 import { characterFromSeed, InkCharacterProfile } from "@/lib/ink-character/types";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export function HeroAtelierShowcase() {
   const { lang, profile } = useSite();
@@ -97,7 +98,7 @@ export function HeroAtelierShowcase() {
         rawMX.set(0);
         rawMY.set(0);
       }}
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#F6F4EF] pt-24 sm:pt-28 pb-10 sm:pb-14 flex flex-col justify-between"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#F6F4EF] pt-20 sm:pt-28 pb-8 sm:pb-14 flex flex-col justify-center lg:justify-between gap-4 lg:gap-0"
     >
       {/* Subtle Architectural Sunlight + Fine Drafting Hairlines */}
       <div
@@ -241,10 +242,10 @@ export function HeroAtelierShowcase() {
       <div className="relative z-20 max-w-4xl mx-auto px-5 text-center">
         <h1
           style={{
-            fontSize: "clamp(42px, 5vw, 78px)",
+            fontSize: "clamp(36px, 5vw, 78px)",
             letterSpacing: "-0.042em",
           }}
-          className="font-semibold leading-[1.06] text-[#1C1B19] text-balance"
+          className="font-semibold leading-[1.08] text-[#1C1B19] text-balance"
         >
           {lang === "zh" ? (
             <>
@@ -263,42 +264,53 @@ export function HeroAtelierShowcase() {
         </h1>
 
         <p
-          style={{ fontSize: "clamp(16px, 1.35vw, 21px)" }}
-          className="mt-3.5 text-[#1C1B19]/62 font-normal tracking-tight"
+          style={{ fontSize: "clamp(15px, 1.35vw, 21px)" }}
+          className="mt-3 text-[#1C1B19]/62 font-normal tracking-tight max-w-[350px] sm:max-w-none mx-auto"
         >
-          {lang === "zh"
-            ? "语音、课表截图、文件直接发，帮你管好全端工作台。"
-            : "Send voice notes, schedules, or files—your companion keeps every Apple device organized."}
+          {lang === "zh" ? (
+            <>
+              <span className="whitespace-nowrap">语音、课表截图、文件直接发，</span>
+              <span className="whitespace-nowrap">帮你管好全端工作台。</span>
+            </>
+          ) : (
+            "Send voice notes, schedules, or files—your companion keeps every Apple device organized."
+          )}
         </p>
 
-        {/* Direct Download Actions Right in Hero */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        {/* Direct TestFlight Beta Actions Right in Hero */}
+        <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
           <Magnetic>
             <a
-              href="https://github.com/CoderZHH/GotPlans/releases"
+              href={SITE_CONFIG.testflightMacUrl}
               target="_blank"
               rel="noreferrer"
-              className="px-6 py-3 rounded-full bg-[#1C1B19] text-[#F6F4EF] text-[14.5px] font-medium hover:opacity-90 transition-opacity inline-flex items-center gap-2 shadow-[0_12px_28px_-10px_rgba(28,27,25,0.42)]"
+              className="px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#1C1B19] text-[#F6F4EF] text-[13.5px] sm:text-[14.5px] font-medium hover:opacity-90 transition-opacity inline-flex items-center gap-2 shadow-[0_12px_28px_-10px_rgba(28,27,25,0.42)]"
             >
-              <Laptop size={16} />
-              <span>{lang === "zh" ? "下载 macOS 版" : "Download for Mac"}</span>
+              <Laptop size={15} />
+              <span>{lang === "zh" ? "下载 macOS 版" : "Mac Beta"}</span>
+              <span className="px-1.5 py-0.5 rounded-full bg-white/16 text-[#F6F4EF]/90 text-[10.5px] font-medium leading-none">
+                {lang === "zh" ? "内测" : "Beta"}
+              </span>
             </a>
           </Magnetic>
           <Magnetic>
             <a
-              href="https://github.com/CoderZHH/GotPlans"
+              href={SITE_CONFIG.testflightIosUrl}
               target="_blank"
               rel="noreferrer"
-              className="px-6 py-3 rounded-full bg-white border border-[#1C1B19]/14 text-[#1C1B19] text-[14.5px] font-medium hover:border-[#1C1B19]/35 transition-colors inline-flex items-center gap-2 shadow-2xs"
+              className="px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white border border-[#1C1B19]/14 text-[#1C1B19] text-[13.5px] sm:text-[14.5px] font-medium hover:border-[#1C1B19]/35 transition-colors inline-flex items-center gap-2 shadow-2xs"
             >
-              <Smartphone size={16} />
-              <span>{lang === "zh" ? "获取 iPhone 版" : "Get for iPhone"}</span>
+              <Smartphone size={15} />
+              <span>{lang === "zh" ? "获取 iPhone 版" : "iPhone Beta"}</span>
+              <span className="px-1.5 py-0.5 rounded-full bg-[#1C1B19]/8 text-[#1C1B19]/75 text-[10.5px] font-medium leading-none">
+                {lang === "zh" ? "内测" : "Beta"}
+              </span>
             </a>
           </Magnetic>
         </div>
 
         {/* Clean 4-Platform Ecosystem Dock (Mac · iPhone · iPad · Watch) */}
-        <div className="mt-5 inline-flex items-center gap-5 sm:gap-6 px-5 py-2 rounded-full bg-white/70 border border-[#1C1B19]/8 text-[12.5px] font-medium text-[#1C1B19]/68">
+        <div className="mt-4 sm:mt-5 inline-flex items-center gap-4 sm:gap-6 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white/70 border border-[#1C1B19]/8 text-[12px] sm:text-[12.5px] font-medium text-[#1C1B19]/68">
           <span className="inline-flex items-center gap-1.5 text-[#1C1B19]">
             <Laptop size={14} strokeWidth={1.8} />
             <span>Mac</span>
@@ -409,35 +421,69 @@ export function HeroAtelierShowcase() {
           </motion.div>
         </motion.div>
 
-        {/* MOBILE & TABLET STAGE (< lg) */}
-        <div className="flex lg:hidden flex-col items-center gap-6 pt-6">
-          <div className="relative">
-            <div className="absolute -top-[50px] left-1/2 -translate-x-1/2 z-30 pointer-events-none">
-              <InkCharacterCanvas
-                profile={profile}
-                pose={{ kind: "peeking", progress: 1 }}
-                surfaceFill="#FFFFFF"
-                fps={30}
-                className="w-[60px] h-[60px]"
-              />
+        {/* MOBILE & TABLET UNIFIED FAMILY STAGE (< lg — Fits cleanly above the fold!) */}
+        <div className="flex lg:hidden items-end justify-center pt-10 pb-2">
+          <div className="relative w-[358px] sm:w-[500px] flex items-end justify-center">
+            {/* Center-Back: MacBook Pro 14" + Peeking Buddy */}
+            <div className="relative z-10">
+              <div className="absolute -top-[46px] sm:-top-[58px] left-1/2 -translate-x-1/2 z-30 pointer-events-none">
+                <InkCharacterCanvas
+                  profile={profile}
+                  pose={{ kind: "peeking", progress: 1 }}
+                  surfaceFill="#FFFFFF"
+                  fps={30}
+                  className="w-[56px] h-[56px] sm:w-[70px] sm:h-[70px]"
+                />
+              </div>
+              <div className="block sm:hidden">
+                <MacBook scale={0.4} priority>
+                  <AuthenticMacWorkspace lang={lang} profile={profile} clock={clock} />
+                </MacBook>
+              </div>
+              <div className="hidden sm:block">
+                <MacBook scale={0.56} priority>
+                  <AuthenticMacWorkspace lang={lang} profile={profile} clock={clock} />
+                </MacBook>
+              </div>
             </div>
-            <MacBook scale={0.44} priority>
-              <AuthenticMacWorkspace lang={lang} profile={profile} clock={clock} />
-            </MacBook>
-          </div>
 
-          <div className="flex items-end justify-center gap-3">
-            <IPhone scale={0.64} priority>
-              <AuthenticIPhoneToday lang={lang} profile={profile} clock={clock} />
-            </IPhone>
-            <AppleWatch scale={0.52} priority>
-              <AuthenticWatchFocus
-                lang={lang}
-                profile={profile}
-                clock={clock}
-                progress={sec / (25 * 60)}
-              />
-            </AppleWatch>
+            {/* Bottom-Left Overlap: Apple Watch 45mm */}
+            <div className="absolute left-0 sm:left-2 -bottom-2 z-30">
+              <div className="block sm:hidden">
+                <AppleWatch scale={0.35} priority>
+                  <AuthenticWatchFocus
+                    lang={lang}
+                    profile={profile}
+                    clock={clock}
+                    progress={sec / (25 * 60)}
+                  />
+                </AppleWatch>
+              </div>
+              <div className="hidden sm:block">
+                <AppleWatch scale={0.46} priority>
+                  <AuthenticWatchFocus
+                    lang={lang}
+                    profile={profile}
+                    clock={clock}
+                    progress={sec / (25 * 60)}
+                  />
+                </AppleWatch>
+              </div>
+            </div>
+
+            {/* Bottom-Right Overlap: iPhone 16 Pro */}
+            <div className="absolute right-0 sm:right-2 -bottom-2 z-30">
+              <div className="block sm:hidden">
+                <IPhone scale={0.39} priority>
+                  <AuthenticIPhoneToday lang={lang} profile={profile} clock={clock} />
+                </IPhone>
+              </div>
+              <div className="hidden sm:block">
+                <IPhone scale={0.52} priority>
+                  <AuthenticIPhoneToday lang={lang} profile={profile} clock={clock} />
+                </IPhone>
+              </div>
+            </div>
           </div>
         </div>
       </div>

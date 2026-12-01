@@ -194,13 +194,13 @@ export function WeChatToPaperScrollScene() {
   const mPhoneX = useTransform(
     p,
     [0, 0.28, 0.38, 0.78, 0.88, 1],
-    [0, 0, -280, -280, 106, 106]
+    [0, 0, -280, -280, 102, 102]
   );
-  const mPhoneY = useTransform(p, [0, 0.78, 0.88, 1], [0, 0, 104, 104]);
+  const mPhoneY = useTransform(p, [0, 0.78, 0.88, 1], [0, 0, 94, 94]);
   const mPhoneScale = useTransform(
     p,
     [0, 0.28, 0.38, 0.78, 0.88, 1],
-    [1, 1, 0.76, 0.76, 0.54, 0.54]
+    [1, 1, 0.76, 0.76, 0.52, 0.52]
   );
   const mPhoneOpacity = useTransform(
     p,
@@ -213,11 +213,11 @@ export function WeChatToPaperScrollScene() {
     [0, 0.28, 0.37, 0.56, 0.66, 0.78, 0.88, 1],
     [280, 260, 0, 0, -280, -280, 0, 0]
   );
-  const mMacY = useTransform(p, [0, 0.56, 0.78, 0.88, 1], [-18, -18, -18, -104, -104]);
+  const mMacY = useTransform(p, [0, 0.56, 0.78, 0.88, 1], [-18, -18, -18, -82, -82]);
   const mMacScale = useTransform(
     p,
     [0, 0.28, 0.37, 0.56, 0.66, 0.78, 0.88, 1],
-    [0.82, 0.84, 1, 1, 0.82, 0.82, 0.92, 0.92]
+    [0.82, 0.84, 1, 1, 0.82, 0.82, 0.86, 0.86]
   );
   const mMacOpacity = useTransform(
     p,
@@ -228,13 +228,13 @@ export function WeChatToPaperScrollScene() {
   const mIpadX = useTransform(
     p,
     [0, 0.56, 0.66, 0.8, 0.88, 1],
-    [280, 260, 0, 0, -68, -68]
+    [280, 260, 0, 0, -66, -66]
   );
-  const mIpadY = useTransform(p, [0, 0.8, 0.88, 1], [6, 6, 98, 98]);
+  const mIpadY = useTransform(p, [0, 0.8, 0.88, 1], [6, 6, 90, 90]);
   const mIpadScale = useTransform(
     p,
     [0, 0.56, 0.66, 0.8, 0.88, 1],
-    [0.82, 0.84, 1, 1, 0.62, 0.62]
+    [0.82, 0.84, 1, 1, 0.6, 0.6]
   );
   const mIpadOpacity = useTransform(
     p,
@@ -242,8 +242,8 @@ export function WeChatToPaperScrollScene() {
     [0, 0, 1, 1, 1, 1]
   );
 
-  const mWatchX = useTransform(p, [0, 0.8, 0.88, 1], [80, 60, 14, 14]);
-  const mWatchY = useTransform(p, [0, 0.8, 0.88, 1], [190, 170, 134, 134]);
+  const mWatchX = useTransform(p, [0, 0.8, 0.88, 1], [80, 60, 12, 12]);
+  const mWatchY = useTransform(p, [0, 0.8, 0.88, 1], [190, 170, 122, 122]);
   const mWatchScale = useTransform(p, [0, 0.8, 0.88, 1], [0.7, 0.75, 1, 1]);
   const mWatchOpacity = useTransform(p, [0, 0.8, 0.88, 1], [0, 0, 1, 1]);
 

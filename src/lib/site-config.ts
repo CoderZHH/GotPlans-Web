@@ -5,6 +5,9 @@ export const SITE_CONFIG = {
   supportEmail: "zhj1140351774@gmail.com",
   // Fill in after MIIT ICP filing approval (e.g. "浙ICP备XXXXXXXX号-1")
   icpNumber: "",
+  // Apple TestFlight public invite link (shared across macOS, iPhone, iPad, Watch)
+  testflightMacUrl: "https://testflight.apple.com/join/DTnF925h",
+  testflightIosUrl: "https://testflight.apple.com/join/DTnF925h",
   githubRepoUrl: "https://github.com/CoderZHH/GotPlans",
   githubIssuesUrl: "https://github.com/CoderZHH/GotPlans/issues",
   githubReleasesUrl: "https://github.com/CoderZHH/GotPlans/releases",

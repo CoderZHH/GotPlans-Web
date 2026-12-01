@@ -273,9 +273,14 @@ export function FocusDialStudioScene() {
                   nightMode ? "text-white/60" : "text-[#1C1B19]/58"
                 }`}
               >
-                {lang === "zh"
-                  ? "拖动时钟圆环，小人跟着转动，灵动岛与手表实时同步倒计时。"
-                  : "Drag the clock ring—your buddy follows every turn as Dynamic Island and Watch sync live."}
+                {lang === "zh" ? (
+                  <>
+                    <span className="whitespace-nowrap">拖动时钟圆环，小人跟着转动，</span>
+                    <span className="whitespace-nowrap">灵动岛与手表实时同步倒计时。</span>
+                  </>
+                ) : (
+                  "Drag the clock ring—your buddy follows every turn as Dynamic Island and Watch sync live."
+                )}
               </p>
             </div>
 

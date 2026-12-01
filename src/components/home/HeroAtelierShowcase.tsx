@@ -248,7 +248,10 @@ export function HeroAtelierShowcase() {
         >
           {lang === "zh" ? (
             <>
-              发个微信，事情全记好<span className="text-[#BF3B36]">。</span>
+              <span className="whitespace-nowrap">发个微信，</span>
+              <span className="whitespace-nowrap">
+                事情全记好<span className="text-[#BF3B36]">。</span>
+              </span>
             </>
           ) : (
             <>

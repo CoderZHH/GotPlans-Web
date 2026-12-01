@@ -298,15 +298,15 @@ export function ObsidianCollectorVault() {
           </div>
 
           {/* RIGHT 5 COLS: Pricing Headline & Download Dock */}
-          <div id="download" className="lg:col-span-5 space-y-6">
+          <div id="download" className="lg:col-span-5 space-y-6 text-center lg:text-left">
             <div>
               <h2
-                style={{ fontSize: "clamp(42px, 5vw, 66px)", letterSpacing: "-0.045em" }}
-                className="font-semibold leading-[1.04] text-white"
+                style={{ fontSize: "clamp(34px, 5vw, 66px)", letterSpacing: "-0.045em" }}
+                className="font-semibold leading-[1.06] text-white"
               >
                 {lang === "zh" ? "¥6 一次买断，告别订阅。" : "¥6 once. No subscriptions."}
               </h2>
-              <p className="mt-3 text-[16.5px] sm:text-[18px] text-white/62 tracking-tight">
+              <p className="mt-3 text-[15.5px] sm:text-[18px] text-white/62 tracking-tight">
                 {lang === "zh"
                   ? "7 天全功能免费试用，Mac 与 iPhone 通用，附赠你的专属编号黑卡。"
                   : "7-day free trial. One purchase unlocks Mac, iPhone, and your numbered Black Card."}
@@ -314,7 +314,7 @@ export function ObsidianCollectorVault() {
             </div>
 
             {/* Primary Download Actions */}
-            <div className="pt-1 flex flex-col sm:flex-row flex-wrap gap-3">
+            <div className="pt-1 flex flex-col sm:flex-row flex-wrap items-center lg:items-start justify-center lg:justify-start gap-3">
               <Magnetic>
                 <a
                   href="https://github.com/CoderZHH/GotPlans/releases"

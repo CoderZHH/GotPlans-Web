@@ -321,7 +321,7 @@ export function CharacterWorkshopWall() {
                 lastXRef.current = null;
               }}
               onClick={handleCharacterClick}
-              className="w-full aspect-square max-w-[380px] rounded-[30px] bg-[#F6F4EF] border border-[#1C1B19]/10 flex flex-col items-center justify-center relative cursor-pointer select-none overflow-hidden"
+              className="w-full aspect-square max-w-[240px] sm:max-w-[360px] rounded-[28px] sm:rounded-[30px] bg-[#F6F4EF] border border-[#1C1B19]/10 flex flex-col items-center justify-center relative cursor-pointer select-none overflow-hidden"
             >
               <AnimatePresence>
                 {hearts.map((h) => (
@@ -355,7 +355,7 @@ export function CharacterWorkshopWall() {
           <div className="lg:col-span-7 space-y-5 min-w-0">
             <div>
               <h2
-                style={{ fontSize: "clamp(34px, 4vw, 52px)", letterSpacing: "-0.04em" }}
+                style={{ fontSize: "clamp(28px, 4vw, 52px)", letterSpacing: "-0.04em" }}
                 className="font-semibold leading-[1.08] text-[#1C1B19]"
               >
                 {lang === "zh" ? (

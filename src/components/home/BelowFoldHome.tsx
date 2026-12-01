@@ -138,10 +138,10 @@ export function BelowFoldHome() {
   return (
     <>
       <LazySection
-        minHeightClass="min-h-[380vh]"
+        minHeightClass="min-h-[340vh] lg:min-h-[380vh]"
         armed={armed}
         forceMount={mountAll}
-        rootMargin="360px 0px"
+        rootMargin="600px 0px"
       >
         <WeChatToPaperScrollScene />
       </LazySection>

@@ -140,7 +140,7 @@ export function FocusDialStudioScene() {
                 setDragging(false);
                 setVelocity(0);
               }}
-              className="relative w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] flex items-center justify-center cursor-grab active:cursor-grabbing select-none touch-none"
+              className="relative w-[288px] h-[288px] sm:w-[400px] sm:h-[400px] flex items-center justify-center cursor-grab active:cursor-grabbing select-none touch-none"
             >
               {/* Elevated Clock Disc (matches LiquidSwipeAndFocus.swift lines 1134-1140) */}
               <div
@@ -260,32 +260,32 @@ export function FocusDialStudioScene() {
           {/* =============================================================== */}
           {/* RIGHT 6 COLS: GIANT TIMER + DAY/NIGHT SWITCH + LIVE SYNC DEVICES*/}
           {/* =============================================================== */}
-          <div className="lg:col-span-6 space-y-7">
+          <div className="lg:col-span-6 space-y-6 sm:space-y-7 text-center lg:text-left">
             <div>
               <h2
-                style={{ fontSize: "clamp(36px, 4.4vw, 60px)", letterSpacing: "-0.04em" }}
+                style={{ fontSize: "clamp(32px, 4.4vw, 60px)", letterSpacing: "-0.04em" }}
                 className="font-semibold leading-[1.06]"
               >
                 {lang === "zh" ? "转一下表盘，进入专注。" : "Spin the dial. Lock in."}
               </h2>
               <p
-                className={`mt-2.5 text-[16.5px] sm:text-[18px] tracking-tight ${
+                className={`mt-2.5 text-[15.5px] sm:text-[18px] tracking-tight ${
                   nightMode ? "text-white/60" : "text-[#1C1B19]/58"
                 }`}
               >
                 {lang === "zh"
-                  ? "拖动左侧时钟圆环，小人跟着转动，灵动岛与手表实时同步倒计时。"
+                  ? "拖动时钟圆环，小人跟着转动，灵动岛与手表实时同步倒计时。"
                   : "Drag the clock ring—your buddy follows every turn as Dynamic Island and Watch sync live."}
               </p>
             </div>
 
             {/* Big Digital Readout + Presets + Day/Night Switch */}
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
               <div className="text-[52px] sm:text-[64px] font-semibold tabular-nums tracking-tight leading-none">
                 {formattedClock}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
                 {PRESETS.map((m) => {
                   const active = minutes === m;
                   return (
@@ -342,7 +342,7 @@ export function FocusDialStudioScene() {
               {/* Live Dynamic Island & Lock Screen Activity */}
               <div className="flex-1 w-full space-y-3">
                 {/* Dynamic Island */}
-                <div className="h-[42px] max-w-[240px] rounded-full bg-[#09090B] border border-white/14 px-3.5 flex items-center justify-between text-white shadow-lg">
+                <div className="h-[42px] max-w-[240px] mx-auto lg:mx-0 rounded-full bg-[#09090B] border border-white/14 px-3.5 flex items-center justify-between text-white shadow-lg">
                   <div className="flex items-center gap-2">
                     <InkCharacterCanvas
                       profile={profile}

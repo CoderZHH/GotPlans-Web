@@ -14,8 +14,8 @@ export default function HomePage() {
         <CompanionTickerBand
           direction={-1}
           seedOffset={0}
-          tagsZh={["发个微信", "自动排待办", "语音记事", "Mac", "iPhone", "iPad", "Watch"]}
-          tagsEn={["Text WeChat", "Auto Tasks", "Voice Capture", "Mac", "iPhone", "iPad", "Watch"]}
+          tagsZh={["发个微信", "拍黑板识图", "自动排待办", "语音记事", "Mac", "iPhone", "iPad", "Watch"]}
+          tagsEn={["Text WeChat", "Blackboard OCR", "Auto Tasks", "Voice Capture", "Mac", "iPhone", "iPad", "Watch"]}
         />
         <BelowFoldHome />
       </main>

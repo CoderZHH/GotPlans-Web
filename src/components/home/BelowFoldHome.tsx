@@ -11,7 +11,7 @@ const WeChatToPaperScrollScene = dynamic(
     ),
   {
     ssr: false,
-    loading: () => <div className="min-h-[380vh] bg-[#F6F4EF]" aria-hidden="true" />,
+    loading: () => <div className="min-h-[410vh] lg:min-h-[460vh] bg-[#F6F4EF]" aria-hidden="true" />,
   }
 );
 
@@ -138,7 +138,7 @@ export function BelowFoldHome() {
   return (
     <>
       <LazySection
-        minHeightClass="min-h-[340vh] lg:min-h-[380vh]"
+        minHeightClass="min-h-[410vh] lg:min-h-[460vh]"
         armed={armed}
         forceMount={mountAll}
         rootMargin="600px 0px"

@@ -5,9 +5,11 @@ import { motion } from "motion/react";
 import {
   BookOpen,
   Calendar,
+  Camera,
   Check,
   ChevronLeft,
   FileText,
+  Image as ImageIcon,
   LayoutGrid,
   ListTodo,
   Mic,
@@ -24,6 +26,186 @@ import { InkCharacterProfile } from "@/lib/ink-character/types";
 import { Lang } from "@/components/SiteContext";
 
 /* ========================================================================= */
+/* 0. CLASSROOM BLACKBOARD PHOTO CARD (Shared across WeChat, Loupe & Mac UI) */
+/* ========================================================================= */
+export function BlackboardPhotoCard({
+  lang,
+  variant = "preview",
+  scanning = false,
+  highlighted = false,
+  className = "",
+}: {
+  lang: Lang;
+  variant?: "preview" | "chat" | "mini";
+  scanning?: boolean;
+  highlighted?: boolean;
+  className?: string;
+}) {
+  if (variant === "mini") {
+    return (
+      <div
+        className={`relative rounded-[6px] overflow-hidden border border-[#1C1B19]/15 shrink-0 ${className}`}
+        style={{
+          background:
+            "radial-gradient(ellipse at 30% 25%, rgba(255,255,255,0.09), transparent 65%), linear-gradient(180deg, #233D32 0%, #192E25 100%)",
+        }}
+      >
+        <div className="p-1.5 space-y-1">
+          <div className="h-[2px] w-7 rounded-full bg-white/75" />
+          <div className="h-[1.5px] w-9 rounded-full bg-white/45" />
+          <div className="h-[2px] w-8 rounded-full bg-[#F5D67B]/90" />
+        </div>
+        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[#8E724F]" />
+      </div>
+    );
+  }
+
+  if (variant === "chat") {
+    return (
+      <div
+        className={`relative rounded-[9px] overflow-hidden border border-black/15 shadow-xs ${className}`}
+        style={{
+          background:
+            "radial-gradient(ellipse at 28% 22%, rgba(255,255,255,0.10), transparent 62%), linear-gradient(180deg, #243E33 0%, #192E25 100%)",
+        }}
+      >
+        <div className="px-2.5 pt-2 pb-2.5 space-y-1 text-[#F4F2EA]">
+          <div className="flex items-center justify-between text-[8.5px] text-white/60">
+            <span className="font-semibold text-white/92">
+              {lang === "zh" ? "Ch.4 特征值与特征向量" : "Ch.4 Eigenvalues"}
+            </span>
+            <Camera size={8.5} className="text-white/55" />
+          </div>
+          <div className="font-mono text-[8.5px] tracking-tight text-white/85">
+            A·x = λ·x &nbsp; det(A-λI)=0
+          </div>
+          <div className="text-[8px] text-white/75 truncate">
+            {lang === "zh" ? "重点：特征向量线性无关证明" : "Key: Independent eigenvectors"}
+          </div>
+          <div className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#F5D67B]/16 border border-[#F5D67B]/55 text-[8px] font-semibold text-[#F7DC8C]">
+            {lang === "zh" ? "作业：P112 #3, #5" : "HW: P112 #3, #5"}
+          </div>
+        </div>
+        {/* Wooden chalk rail */}
+        <div className="h-[4px] bg-gradient-to-b from-[#9E825E] to-[#745B3E] flex items-center justify-end pr-3 gap-1">
+          <span className="w-3 h-[2px] rounded-full bg-white/85 -translate-y-[1px]" />
+          <span className="w-2 h-[2px] rounded-full bg-[#F5D67B] -translate-y-[1px]" />
+        </div>
+        <span className="absolute bottom-2 right-1.5 px-1 py-[1px] rounded bg-black/45 text-[7.5px] text-white/90 font-medium">
+          {lang === "zh" ? "原图" : "RAW"}
+        </span>
+      </div>
+    );
+  }
+
+  // variant === "preview" (Magnified Director Loupe / Desktop Stage Card)
+  return (
+    <div
+      className={`relative rounded-[18px] overflow-hidden border border-[#1C1B19]/16 shadow-[0_26px_60px_-16px_rgba(24,28,25,0.42)] ${className}`}
+      style={{
+        background:
+          "radial-gradient(ellipse at 26% 18%, rgba(255,255,255,0.10), transparent 60%), radial-gradient(ellipse at 82% 76%, rgba(255,255,255,0.05), transparent 55%), linear-gradient(180deg, #254034 0%, #192E25 100%)",
+      }}
+    >
+      {/* Subtle chalkboard smudge streaks */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-20 pointer-events-none"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(12deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 11px)",
+        }}
+      />
+
+      {/* Live OCR horizontal hairline scan */}
+      {scanning && (
+        <motion.div
+          aria-hidden="true"
+          initial={{ top: "10%", opacity: 0 }}
+          animate={{ top: ["12%", "84%", "12%"], opacity: [0.85, 0.95, 0.85] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute inset-x-0 h-[2px] z-20 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent 0%, rgba(245,214,123,0.9) 35%, rgba(255,255,255,0.95) 50%, rgba(245,214,123,0.9) 65%, transparent 100%)",
+            boxShadow: "0 0 14px 2px rgba(245,214,123,0.45)",
+          }}
+        />
+      )}
+
+      <div className="relative z-10 px-4 pt-3.5 pb-4 space-y-2.5 text-[#F4F2EA]">
+        {/* Header line */}
+        <div className="flex items-center justify-between border-b border-white/12 pb-2">
+          <span className="text-[13.5px] font-semibold tracking-tight text-white/95">
+            {lang === "zh" ? "Ch.4 线性变换与特征值" : "Ch.4 Linear Maps & Eigenvalues"}
+          </span>
+          <span className="text-[10px] text-white/50 font-medium">
+            {lang === "zh" ? "理教 302 · 板书" : "Lecture Board"}
+          </span>
+        </div>
+
+        {/* Formula line */}
+        <div className="font-mono text-[12.5px] tracking-tight text-white/88 flex items-center gap-4">
+          <span>A·x = λ·x</span>
+          <span className="text-white/40">|</span>
+          <span>det(A − λI) = 0</span>
+        </div>
+
+        {/* OCR Zone 1: Key Note (Pine Green highlight when detected) */}
+        <div
+          className={`rounded-[9px] px-2.5 py-1.5 transition-all duration-300 border ${
+            highlighted
+              ? "bg-[#3E7A56]/28 border-[#8BD4A8]/70"
+              : "bg-white/[0.04] border-white/10"
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11.5px] text-white/92 font-medium leading-snug">
+              {lang === "zh"
+                ? "重点：不同特征值对应特征向量线性无关"
+                : "Key: Distinct eigenvalues yield independent vectors"}
+            </span>
+            {highlighted && (
+              <span className="px-1.5 py-0.5 rounded bg-[#3E7A56] text-white text-[9px] font-semibold shrink-0">
+                {lang === "zh" ? "随手记" : "Note"}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* OCR Zone 2: Homework DDL (Warm Chalk Yellow / Cinnabar highlight) */}
+        <div
+          className={`rounded-[9px] px-2.5 py-1.5 transition-all duration-300 border ${
+            highlighted
+              ? "bg-[#BF3B36]/26 border-[#F3968F]/75"
+              : "bg-[#F5D67B]/10 border-[#F5D67B]/35"
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[12px] font-semibold text-[#F8DF93] leading-snug">
+              {lang === "zh"
+                ? "作业：P112 #3, #5（周五前交）"
+                : "Homework: P112 #3, #5 (Due Fri)"}
+            </span>
+            {highlighted && (
+              <span className="px-1.5 py-0.5 rounded bg-[#BF3B36] text-white text-[9px] font-semibold shrink-0">
+                {lang === "zh" ? "待办" : "Task"}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Wooden Chalk Rail + Chalk Sticks */}
+      <div className="h-[7px] bg-gradient-to-b from-[#A38762] to-[#71583B] border-t border-white/20 flex items-center justify-end pr-6 gap-2">
+        <span className="w-6 h-[3px] rounded-full bg-white/88 -translate-y-[1.5px]" />
+        <span className="w-4 h-[3px] rounded-full bg-[#F5D67B]/92 -translate-y-[1.5px]" />
+      </div>
+    </div>
+  );
+}
+
+/* ========================================================================= */
 /* 1. AUTHENTIC MACOS 26 WORKSPACE (WorkspaceViews.swift + AppRoot.swift)    */
 /* ========================================================================= */
 export function AuthenticMacWorkspace({
@@ -34,6 +216,7 @@ export function AuthenticMacWorkspace({
   highlightNewTask = false,
   showNewTask = true,
   showNewNote = true,
+  showBoardItems = false,
 }: {
   lang: Lang;
   profile: InkCharacterProfile;
@@ -42,6 +225,7 @@ export function AuthenticMacWorkspace({
   highlightNewTask?: boolean;
   showNewTask?: boolean;
   showNewNote?: boolean;
+  showBoardItems?: boolean;
 }) {
   return (
     <div className="w-full h-full flex flex-col bg-[#F6F4EF] text-[#1C1B19] text-[11.5px] leading-tight">
@@ -318,16 +502,45 @@ export function AuthenticMacWorkspace({
                   </div>
                 </div>
 
-                {/* Task 3 */}
-                <div className="px-3 py-2 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3.5 h-3.5 rounded-full border-[1.6px] border-[#3D6B9E] shrink-0" />
-                    <span className="text-[11.5px] text-[#1C1B19]">
-                      {lang === "zh" ? "晚上去图书馆写第三章" : "Draft Ch.3 at library"}
+                {/* Task 3: Either Blackboard Homework (Act II live) or Default Library Task */}
+                {showBoardItems ? (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10, scale: 0.97 }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      backgroundColor: highlightNewTask
+                        ? "rgba(191,59,54,0.08)"
+                        : "rgba(191,59,54,0.03)",
+                    }}
+                    transition={{ type: "spring", stiffness: 310, damping: 24, delay: 0.06 }}
+                    className="px-3 py-2 flex items-center justify-between gap-2"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="w-3.5 h-3.5 rounded-full border-[1.8px] border-[#C76F2E] shrink-0" />
+                      <span className="text-[11.5px] font-semibold text-[#1C1B19] truncate">
+                        {lang === "zh"
+                          ? "高数作业 P112 #3, #5"
+                          : "Math HW P112 #3, #5"}
+                      </span>
+                    </div>
+                    <span className="px-1.5 py-0.5 rounded bg-[#C76F2E]/15 text-[#C76F2E] text-[9.5px] font-semibold flex items-center gap-1 shrink-0">
+                      <ImageIcon size={9} />
+                      <span>{lang === "zh" ? "黑板照" : "Board"}</span>
                     </span>
+                  </motion.div>
+                ) : (
+                  <div className="px-3 py-2 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="w-3.5 h-3.5 rounded-full border-[1.6px] border-[#3D6B9E] shrink-0" />
+                      <span className="text-[11.5px] text-[#1C1B19]">
+                        {lang === "zh" ? "晚上去图书馆写第三章" : "Draft Ch.3 at library"}
+                      </span>
+                    </div>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#3D6B9E]" />
                   </div>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#3D6B9E]" />
-                </div>
+                )}
               </div>
             </div>
 
@@ -338,7 +551,9 @@ export function AuthenticMacWorkspace({
                   <span className="text-[11px] font-semibold text-[#1C1B19]/65">
                     {lang === "zh" ? "随手记" : "Quick Notes"}
                   </span>
-                  <span className="text-[10px] text-[#1C1B19]/40 tabular-nums">3</span>
+                  <span className="text-[10px] text-[#1C1B19]/40 tabular-nums">
+                    {showBoardItems ? 4 : 3}
+                  </span>
                 </div>
                 <span className="px-2 py-0.5 rounded-[7px] bg-white border border-[#1C1B19]/9 text-[9.5px] font-medium text-[#1C1B19] flex items-center gap-1">
                   <Sparkles size={9} className="text-[#C76F2E]" />
@@ -347,6 +562,36 @@ export function AuthenticMacWorkspace({
               </div>
 
               <div className="rounded-[12px] bg-white border border-[#1C1B19]/8 divide-y divide-[#1C1B19]/6 overflow-hidden">
+                {showBoardItems && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -12 }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      backgroundColor: highlightNewTask
+                        ? "rgba(62,122,86,0.11)"
+                        : "#FFFFFF",
+                    }}
+                    transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                    className="px-2.5 py-2 flex items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="text-[11px] text-[#1C1B19] leading-snug font-semibold truncate">
+                        {lang === "zh"
+                          ? "Ch.4 特征值板书"
+                          : "Ch.4 Board Notes"}
+                      </div>
+                      <div className="text-[9.5px] text-[#3E7A56] font-medium">
+                        {lang === "zh" ? "原图随附 · 来自微信" : "Photo attached · WeChat"}
+                      </div>
+                    </div>
+                    <BlackboardPhotoCard
+                      lang={lang}
+                      variant="mini"
+                      className="w-[46px] h-[30px]"
+                    />
+                  </motion.div>
+                )}
                 {showNewNote && (
                   <motion.div
                     initial={{ opacity: 0, y: -12 }}
@@ -354,10 +599,10 @@ export function AuthenticMacWorkspace({
                       opacity: 1,
                       y: 0,
                       backgroundColor: highlightNewTask
-                        ? "rgba(62,122,86,0.10)"
+                        ? "rgba(62,122,86,0.08)"
                         : "#FFFFFF",
                     }}
-                    transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                    transition={{ type: "spring", stiffness: 320, damping: 24, delay: 0.05 }}
                     className="px-2.5 py-2 space-y-0.5"
                   >
                     <div className="text-[11px] text-[#1C1B19] leading-snug font-semibold">
@@ -368,18 +613,27 @@ export function AuthenticMacWorkspace({
                     </div>
                   </motion.div>
                 )}
-                {[
-                  {
-                    zh: "周五取楼下快递包裹",
-                    en: "Pick up parcel on Friday",
-                    tag: "10:15",
-                  },
-                  {
-                    zh: "答辩 PPT 控制在 14 页内",
-                    en: "Keep slides under 14 pages",
-                    tag: lang === "zh" ? "昨天" : "Yesterday",
-                  },
-                ].map((n) => (
+                {(showBoardItems
+                  ? [
+                      {
+                        zh: "周五取楼下快递包裹",
+                        en: "Pick up parcel on Friday",
+                        tag: "10:15",
+                      },
+                    ]
+                  : [
+                      {
+                        zh: "周五取楼下快递包裹",
+                        en: "Pick up parcel on Friday",
+                        tag: "10:15",
+                      },
+                      {
+                        zh: "答辩 PPT 控制在 14 页内",
+                        en: "Keep slides under 14 pages",
+                        tag: lang === "zh" ? "昨天" : "Yesterday",
+                      },
+                    ]
+                ).map((n) => (
                   <div key={n.en} className="px-2.5 py-2 space-y-0.5">
                     <div className="text-[11px] text-[#1C1B19] leading-snug font-medium">
                       {lang === "zh" ? n.zh : n.en}
@@ -840,6 +1094,8 @@ export function AuthenticWeChatScreen({
   draftText = "",
   sentFirst = true,
   replyState = "replied", // "none" | "typing" | "replied"
+  sentBoardPhoto = false,
+  boardReplyState = "none", // "none" | "typing" | "replied"
 }: {
   lang: Lang;
   profile: InkCharacterProfile;
@@ -848,10 +1104,16 @@ export function AuthenticWeChatScreen({
   draftText?: string;
   sentFirst?: boolean;
   replyState?: "none" | "typing" | "replied";
+  sentBoardPhoto?: boolean;
+  boardReplyState?: "none" | "typing" | "replied";
 }) {
-  const showFirstBubble = directorMode ? sentFirst : true;
-  const showFirstReply = directorMode ? replyState !== "none" : true;
+  const showFirstBubble = directorMode ? sentFirst && step < 2 : true;
+  const showFirstReply = directorMode ? replyState !== "none" && step < 2 : true;
   const isTypingReply = directorMode && replyState === "typing";
+
+  const showBoardBubble = directorMode ? sentBoardPhoto : false;
+  const showBoardReply = directorMode ? boardReplyState !== "none" : false;
+  const isTypingBoardReply = directorMode && boardReplyState === "typing";
 
   return (
     <div className="w-full h-full flex flex-col justify-between bg-[#EDEDED] text-[#191919] pt-10 pb-2.5 relative">
@@ -933,6 +1195,58 @@ export function AuthenticWeChatScreen({
                       {lang === "zh"
                         ? "1 条待办「交开题报告」+ 1 条随手记「买咖啡豆」"
                         : "1 Today task + 1 Quick note"}
+                    </>
+                  )}
+                </div>
+              </motion.div>
+            )}
+          </motion.div>
+        )}
+
+        {/* Beat 0.5: Classroom Blackboard Photo → OCR Task & Note (with original photo!) */}
+        {showBoardBubble && (
+          <motion.div
+            initial={{ opacity: 0, y: 12, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: "spring", stiffness: 360, damping: 26 }}
+            className="space-y-2"
+          >
+            <div className="flex justify-end">
+              <BlackboardPhotoCard lang={lang} variant="chat" className="w-[162px]" />
+            </div>
+
+            {showBoardReply && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex items-start gap-1.5"
+              >
+                <div className="w-6 h-6 rounded-[6px] bg-white border border-black/8 flex items-center justify-center shrink-0 overflow-hidden">
+                  <InkCharacterCanvas
+                    profile={profile}
+                    pose={isTypingBoardReply ? { kind: "thinking" } : { kind: "writing", cadence: 1 }}
+                    compactBust
+                    gaze="none"
+                    surfaceFill="#FFFFFF"
+                    fps={20}
+                    className="w-5.5 h-5.5"
+                  />
+                </div>
+                <div className="px-2.5 py-1.5 rounded-[10px] bg-white text-[10px] leading-snug max-w-[174px] shadow-2xs">
+                  {isTypingBoardReply ? (
+                    <span className="inline-flex items-center gap-1 py-0.5 text-black/45">
+                      <span className="w-1 h-1 rounded-full bg-black/45 animate-bounce" />
+                      <span className="w-1 h-1 rounded-full bg-black/45 animate-bounce" />
+                      <span className="w-1 h-1 rounded-full bg-black/45 animate-bounce" />
+                    </span>
+                  ) : (
+                    <>
+                      <span className="font-semibold text-[#3E7A56]">
+                        {lang === "zh" ? "已整理板书 ✓ " : "Board saved ✓ "}
+                      </span>
+                      {lang === "zh"
+                        ? "高数作业 P112 已加待办，重点记入随手记（附原图）"
+                        : "Homework added to Today + notes saved with photo"}
                     </>
                   )}
                 </div>
